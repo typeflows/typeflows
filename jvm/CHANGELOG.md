@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### 0.35.0-beta
+- **typeflows-github-marketplace**: Update actions to latest versions.
+- **typeflows-github-marketplace**: [Breaking] `JavaDistribution` has no `Adopt` value, because `actions/setup-java` v6 does not support it. Use `Temurin`.
+- **typeflows-github-marketplace**: `JavaDistribution` has the `GraalVmCommunity`, `JdkFile`, `Kona`, `LibericaNik`, `OracleOpenJdk` and `RedHat` values from `actions/setup-java` v6.
+- **typeflows-github-marketplace**: `SetupJava` has a `jdkFile` option, which sets the path of a local JDK archive for the `JdkFile` distribution.
+
 ### 0.34.0-beta
 - **typeflows-github-marketplace**: Update actions to latest versions.
 - **typeflows-github-marketplace**: Ability to pin version numbers for actions.
