@@ -15,7 +15,8 @@ import io.typeflows.github.workflow.step.RunScript
 import io.typeflows.github.workflow.step.SendRepositoryDispatch
 import io.typeflows.github.workflow.step.UseAction
 import io.typeflows.github.workflow.step.marketplace.Checkout
-import io.typeflows.github.workflow.step.marketplace.JavaDistribution.Adopt
+import io.typeflows.github.workflow.step.marketplace.JavaDistribution
+import io.typeflows.github.workflow.step.marketplace.JavaDistribution.*
 import io.typeflows.github.workflow.step.marketplace.JavaVersion.V21
 import io.typeflows.github.workflow.step.marketplace.SetupGradle
 import io.typeflows.github.workflow.step.marketplace.SetupJava
@@ -45,7 +46,7 @@ class Build : Builder<Workflow> {
         jobs += Job("build", UBUNTU_LATEST) {
             steps += Checkout()
 
-            steps += SetupJava(Adopt, V21)
+            steps += SetupJava(Temurin, V21)
 
             steps += UseAction("stCarolas/setup-maven@v5") {
                 name = "Set up Maven"

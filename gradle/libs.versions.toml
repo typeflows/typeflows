@@ -1,7 +1,7 @@
 [versions]
-kotlin = "2.4.10"
-typeflows = "0.34.0-beta"
-version-catalog-update = "1.1.0"
+kotlin = "2.5.0"
+typeflows = "0.36.0-beta"
+version-catalog-update = "1.1.2"
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

@@ -7,7 +7,7 @@ import io.typeflows.github.workflow.Workflow
 import io.typeflows.github.workflow.step.RunCommand
 import io.typeflows.github.workflow.step.UseAction
 import io.typeflows.github.workflow.step.marketplace.Checkout
-import io.typeflows.github.workflow.step.marketplace.JavaDistribution.Adopt
+import io.typeflows.github.workflow.step.marketplace.JavaDistribution.Temurin
 import io.typeflows.github.workflow.step.marketplace.JavaVersion.V21
 import io.typeflows.github.workflow.step.marketplace.SetupGradle
 import io.typeflows.github.workflow.step.marketplace.SetupJava
@@ -36,7 +36,7 @@ class Build : Builder<Workflow> {
         val buildRoot = Job("build-root", UBUNTU_LATEST) {
             name = "Build (Root)"
             steps += Checkout()
-            steps += SetupJava(Adopt, V21)
+            steps += SetupJava(Temurin, V21)
             steps += SetupGradle()
 
             steps += RunCommand("./gradlew check")
@@ -45,7 +45,7 @@ class Build : Builder<Workflow> {
         val buildJvmGradle = Job("build-jvm-gradle", UBUNTU_LATEST) {
             name = "Build (JVM Gradle)"
             steps += Checkout()
-            steps += SetupJava(Adopt, V21)
+            steps += SetupJava(Temurin, V21)
             steps += SetupGradle()
 
             steps += RunCommand("cd jvm/examples/gradle && ./gradlew check && cd -")
@@ -54,7 +54,7 @@ class Build : Builder<Workflow> {
         val buildJvmMaven = Job("build-jvm-maven", UBUNTU_LATEST) {
             name = "Build (JVM Maven)"
             steps += Checkout()
-            steps += SetupJava(Adopt, V21)
+            steps += SetupJava(Temurin, V21)
             steps += UseAction("stCarolas/setup-maven@v5") {
                 name = "Set up Maven"
                 with["maven-version"] = "3.9.9"
