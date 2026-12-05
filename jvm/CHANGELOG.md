@@ -6,6 +6,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### 0.36.0-beta
+- **typeflows-github**: [Breaking] `Vars`, `Env`, `Matrix` and `Workflow.Inputs` are classes with a companion object. Java code calls their methods statically, for example `Vars.string(name)`, in place of `Vars.INSTANCE.string(name)`. Kotlin code does not change.
+- **typeflows-github**: Java code can call `string`, `url`, `number` and `timestamp` statically on `Secrets`, `Vars`, `Env`, `Matrix` and `Workflow.Inputs`.
+- **typeflows-github**: `bool(name)` and `enumeration(name)` are Java-callable aliases of `boolean(name)` and `enum(name)` on the same contexts, because `boolean` and `enum` are reserved words in Java.
+
 ### 0.35.0-beta
 - **typeflows-github-marketplace**: Update actions to latest versions.
 - **typeflows-github-marketplace**: [Breaking] `JavaDistribution` has no `Adopt` value, because `actions/setup-java` v6 does not support it. Use `Temurin`.
