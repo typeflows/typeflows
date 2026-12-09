@@ -6,6 +6,9 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### 0.36.1-beta
+- **typeflows-***: [Fix] Name of Master branch is not capitalised.
+
 ### 0.36.0-beta
 - **typeflows-github**: [Breaking] `Vars`, `Env`, `Matrix` and `Workflow.Inputs` are classes with a companion object. Java code calls their methods statically, for example `Vars.string(name)`, in place of `Vars.INSTANCE.string(name)`. Kotlin code does not change.
 - **typeflows-github**: Java code can call `string`, `url`, `number` and `timestamp` statically on `Secrets`, `Vars`, `Env`, `Matrix` and `Workflow.Inputs`.
