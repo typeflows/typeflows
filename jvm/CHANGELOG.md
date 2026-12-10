@@ -6,6 +6,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### 0.37.0-beta
+- **typeflows-github**: [Breaking] `Job` is sealed: `Job.create` gives a `Job.Runner`, `Job.call` a `Job.Call`. `UseWorkflow` is removed.
+- **typeflows-github**: [Breaking] `UseAction` and `UseLocalAction` have no `workingDirectory`.
+- **typeflows-github**: [Breaking] `concurrency` takes a `Concurrency`.
+- **typeflows-github**: [Breaking] `WorkflowCall.secrets` is a list of `Secret`. `Secrets.create` is removed.
+- **typeflows-github**: [Breaking] `Container.ports` is a list of strings.
+- **typeflows-github**: [Breaking] `MergeGroup` is a class.
+- **typeflows-github-testing**: [Behaviour change] `CommandInjectionCheck` does not check step names.
+- **typeflows-github-testing**: [Behaviour change] `ReusableWorkflowSecurityCheck` checks `Job.Call` jobs only.
+- **typeflows-github-testing**: [Behaviour change] `SecretsInPullRequestCheck` checks only `pull_request_target` workflows.
+- **typeflows-github**: [Behaviour change] `Action` refuses steps with `timeoutMinutes`, and `Permissions` refuses levels a scope does not allow.
+- **typeflows-github-testing**: [Fix] The injection checks find untrusted input that reaches runner files through `env`, shell blocks, functions or heredocs. Reported by kta1kri.
+- **typeflows-github-testing**: [Fix] The checks read `env`, `Job.Call` secrets, matrix `include` and steps inside `Parallel`.
+- **typeflows-github**: [Fix] Trigger `types`, required inputs, `number` inputs and `workflow_call` secrets render as GitHub expects.
+- **typeflows-github**: [Fix] Action inputs do not render `type`.
+- **typeflows-github**: Reusable workflow calls with `Job.call`.
+- **typeflows-github**: Workflow `runName` and `cacheMode`; job `concurrency`, `cacheMode`, `environment`, `services` and `snapshot`; container `credentials`.
+- **typeflows-github**: Matrix `include` and `exclude`, and new `Permission` scopes.
+- **typeflows-github**: `…Expression` fields for `continueOnError`, `timeoutMinutes`, `failFast`, `maxParallel` and `cancelInProgress`.
+- **typeflows-github**: `Schedule.timezone`, `MergeGroup` filters, the `ImageVersion` trigger and new `IssueType` values.
+- **typeflows-github**: Step `background`, and the `Wait`, `WaitAll`, `Cancel` and `Parallel` steps.
+- **typeflows-github**: Action `author` and `branding`, and `Input.deprecated` for action inputs.
+
 ### 0.36.1-beta
 - **typeflows-***: [Fix] Name of Master branch is not capitalised.
 
