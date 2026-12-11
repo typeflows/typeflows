@@ -3,7 +3,7 @@ description: Builds from Maven and reports test results
 inputs:
   github-token:
     description: GitHub token for authentication with the GitHub API
-    type: string
+    required: true
 runs:
   using: composite
   steps:

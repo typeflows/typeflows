@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0"
-typeflows = "0.36.0-beta"
+typeflows = "0.37.0-beta"
 version-catalog-update = "1.1.2"
 
 [plugins]
